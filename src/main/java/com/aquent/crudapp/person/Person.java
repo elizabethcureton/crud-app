@@ -3,6 +3,8 @@ package com.aquent.crudapp.person;
 import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Size;
 
+import com.aquent.crudapp.client.Client;
+
 /**
  * The person entity corresponding to the "person" table in the database.
  */
@@ -38,6 +40,10 @@ public class Person {
     @Size(min = 5, max = 5, message = "Zip code is required with length 5")
     private String zipCode;
 
+    private Integer clientId;
+
+    private Client client; // To display an optional associated client
+    
     public Integer getPersonId() {
         return personId;
     }
@@ -100,5 +106,21 @@ public class Person {
 
     public void setZipCode(String zipCode) {
         this.zipCode = zipCode;
+    }
+
+    public Integer getClientId() {
+        return clientId;
+    }
+
+    public void setClientId(Integer clientId) {
+        this.clientId = clientId;
+    }
+
+    public Client getClient() {
+        return client;
+    }
+
+    public void setClient(Client client) {
+        this.client = client;
     }
 }
