@@ -33,8 +33,24 @@ public class PersonController {
      */
     @GetMapping(value = "list")
     public ModelAndView list() {
+        List<Person> persons = personService.listPeople();
+        List<com.aquent.crudapp.client.Client> clients = personService.listClients();
+        
+        // Create a map of clientId -> Client for quick lookup
+        java.util.Map<Integer, com.aquent.crudapp.client.Client> clientMap = new java.util.HashMap<>();
+        for (com.aquent.crudapp.client.Client client : clients) {
+            clientMap.put(client.getClientId(), client);
+        }
+        
+        // Populate client objects for each person
+        for (Person person : persons) {
+            if (person.getClientId() != null) {
+                person.setClient(clientMap.get(person.getClientId()));
+            }
+        }
+        
         ModelAndView mav = new ModelAndView("person/list");
-        mav.addObject("persons", personService.listPeople());
+        mav.addObject("persons", persons);
         return mav;
     }
 

@@ -10,16 +10,15 @@
   <body>
     <nav class="navbar navbar-expand-lg navbar-light bg-light">
       <div class="container-fluid">
-        <a class="navbar-brand" href="/">Aquent CRUD</a>
+        <a class="navbar-brand" href="/">Aquent CRUD App</a>
         <div class="navbar-nav">
-          <a class="nav-link" href="/">Home</a>
-          <a class="nav-link" href="/person/list">Persons</a>
+          <a class="nav-link" href="/person/list">People</a>
           <a class="nav-link" href="/client/list">Clients</a>
         </div>
       </div>
     </nav>
     <div class="container mt-4">
-    <h1>Person Listing</h1>
+    <h2 class="mb-4">People</h2>
     <p><a href="/person/create" class="btn btn-primary mb-3">Create New Person</a></p>
     <th:block th:unless="${#lists.isEmpty(persons)}">
       <table class="table table-striped table-hover">
@@ -38,6 +37,7 @@
               <td th:text="${person.firstName}">First</td>
               <td th:text="${person.lastName}">Last</td>
               <td th:text="${person.emailAddress}">first.last@email.com</td>
+              <td th:text="${person.client != null ? person.client.companyName : 'None'}">Client</td>              
               <td>
                 <a th:href="'/person/edit/' + ${person.personId}" class="btn btn-sm btn-outline-primary me-2">Edit</a>
                 <a th:href="'/person/delete/' + ${person.personId}" class="btn btn-sm btn-outline-danger">Delete</a>
