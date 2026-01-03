@@ -47,6 +47,7 @@ public class PersonController {
     public ModelAndView create() {
         ModelAndView mav = new ModelAndView("person/create");
         mav.addObject("person", new Person());
+        mav.addObject("clients", personService.listClients());
         mav.addObject("errors", new ArrayList<String>());
         return mav;
     }
@@ -68,6 +69,7 @@ public class PersonController {
         } else {
             ModelAndView mav = new ModelAndView("person/create");
             mav.addObject("person", person);
+            mav.addObject("clients", personService.listClients());
             mav.addObject("errors", errors);
             return mav;
         }
@@ -83,6 +85,7 @@ public class PersonController {
     public ModelAndView edit(@PathVariable Integer personId) {
         ModelAndView mav = new ModelAndView("person/edit");
         mav.addObject("person", personService.readPerson(personId));
+        mav.addObject("clients", personService.listClients());
         mav.addObject("errors", new ArrayList<String>());
         return mav;
     }
@@ -104,6 +107,7 @@ public class PersonController {
         } else {
             ModelAndView mav = new ModelAndView("person/edit");
             mav.addObject("person", person);
+            mav.addObject("clients", personService.listClients());
             mav.addObject("errors", errors);
             return mav;
         }
