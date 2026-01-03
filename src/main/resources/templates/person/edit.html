@@ -40,6 +40,16 @@
       <label for="zipCode">Zip Code:</label>
       <input type="text" name="zipCode" th:value="${person.zipCode}"/>
       <br/>
+      <label for="clientId">Client:</label>
+      <select name="clientId">
+        <option value="">None</option>
+        <th:block th:each="client : ${clients}">
+          <option th:value="${client.clientId}" 
+                  th:text="${client.companyName}"
+                  th:selected="${person.clientId != null && person.clientId == client.clientId}">Company Name</option>
+        </th:block>
+      </select>
+      <br/>
       <input type="submit" name="Submit" value="Submit"/>
     </form>
   </body>
