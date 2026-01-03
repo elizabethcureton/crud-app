@@ -1,4 +1,6 @@
 package com.aquent.crudapp.person;
+import com.aquent.crudapp.client.Client;
+import com.aquent.crudapp.client.ClientService;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -19,10 +21,12 @@ public class DefaultPersonService implements PersonService {
 
     private final PersonDao personDao;
     private final Validator validator;
+    private final ClientService clientService;
 
-    public DefaultPersonService(PersonDao personDao, Validator validator) {
+    public DefaultPersonService(PersonDao personDao, Validator validator, ClientService clientService) {
         this.personDao = personDao;
         this.validator = validator;
+        this.clientService = clientService;
     }
 
     @Override
@@ -64,5 +68,11 @@ public class DefaultPersonService implements PersonService {
         }
         Collections.sort(errors);
         return errors;
+    }
+
+    @Override
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public List<Client> listClients() {
+        return clientService.listClients();
     }
 }

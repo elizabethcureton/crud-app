@@ -4,6 +4,8 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
+import com.aquent.crudapp.client.Client;
+
 /**
  * Person operations.
  */
@@ -54,4 +56,11 @@ public interface PersonService {
      * @return list of error messages
      */
     List<String> validatePerson(Person person);
+
+    /**
+     * Retrieves all of the client records.
+     * 
+     * @return list of client records
+     */
+    List<Client> listClients();
 }
