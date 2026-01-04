@@ -24,3 +24,37 @@ Add client­side styling and validation:
 
 * Using your preferred javascript validation technique, prevent the submission on invalid data on the edit forms and inform the user of errors. The validations implemented on the front­end should be equivalent to the existing server side validation.
 * Add standard styling to the pages using a modern CSS3/HTML5 framework like Twitter Bootstrap or Foundation (or similar).
+
+
+
+# Implementation Details
+
+## Story #1 - Branch: story-1-client-management
+
+**Features:**
+- Full CRUD operations for Client entities
+- Client management UI at `/client/list`, `/client/create`, `/client/edit/{id}`, `/client/delete/{id}`
+- Person entities that can be associated with one optional Client
+- Client entities that can be associated with optional Persons
+- Person forms include client selection dropdown
+- Client edit page displays associated contacts and allows addition/removal
+
+**Database:**
+- New `client` table with required company information and address fields
+- Foreign key constraint on `person.client_id` referencing `client.client_id`
+
+**Testing:**
+- Unit tests for `ClientService` and `ClientController`
+- Run tests with: `mvn test`
+
+## Story #2 - Branch: story-2-styling-validation
+
+**Features:**
+- Bootstrap styling applied to all pages (8 templates)
+- Consistent navigation bar across all pages
+- Client-side JavaScript validation for Person and Client create/edit forms
+- Validation prevents form submission on invalid data
+- Error messages displayed in Bootstrap-styled alert boxes
+- Client-side validation rules match server-side validation constraints
+
+
