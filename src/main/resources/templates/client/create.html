@@ -13,8 +13,8 @@
       <div class="container-fluid">
         <a class="navbar-brand" href="/">Aquent CRUD App</a>
         <div class="navbar-nav">
-          <a class="nav-link" href="/person/list">People</a>
-          <a class="nav-link" href="/client/list">Clients</a>
+          <a class="nav-link" th:classappend="${#strings.contains(#httpServletRequest.requestURI, '/person')} ? 'active'" href="/person/list">People</a>
+          <a class="nav-link" th:classappend="${#strings.contains(#httpServletRequest.requestURI, '/client')} ? 'active'" href="/client/list">Clients</a>
         </div>
       </div>
     </nav>
@@ -59,7 +59,7 @@
         <label for="zipCode" class="form-label">Zip Code:</label>
         <input type="text" name="zipCode" class="form-control" th:value="${client.zipCode}"/>
       </div>
-      <button type="submit" class="btn btn-primary">Submit</button>
+      <button type="submit" class="btn btn-primary mt-3 mb-5">Submit</button>
     </form>
     </div>
   </body>

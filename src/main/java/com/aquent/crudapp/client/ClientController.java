@@ -2,8 +2,10 @@ package com.aquent.crudapp.client;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import com.aquent.crudapp.person.PersonService;
 
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -11,6 +13,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.ModelAndView;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.aquent.crudapp.person.Person;
 
@@ -38,8 +41,14 @@ public class ClientController {
      */
     @GetMapping(value = "list")
     public ModelAndView list() {
+        List<Client> clients = clientService.listClients();
+        java.util.Map<Integer, Integer> contactCounts = new java.util.HashMap<>();
+        for (Client client : clients) {
+            contactCounts.put(client.getClientId(), clientService.getAssociatedPersons(client.getClientId()).size());
+        }
         ModelAndView mav = new ModelAndView("client/list");
-        mav.addObject("clients", clientService.listClients());
+        mav.addObject("clients", clients);
+        mav.addObject("contactCounts", contactCounts);
         return mav;
     }
 
@@ -122,11 +131,14 @@ public class ClientController {
      * Adds a contact to a client by setting the person's client_id.
      *
      * @param clientId the ID of the client
-     * @param personId the ID of the person to add
+     * @param personId the ID of the person to add (if null, redirect to the client list page)
      * @return redirect to the client edit page
      */
     @GetMapping(value = "edit/{clientId}/add-contact")
-    public String addContact(@PathVariable Integer clientId, @RequestParam Integer personId) {
+    public String addContact(@PathVariable Integer clientId, @RequestParam(required = false) Integer personId) {
+        if (personId == null) {
+            return "redirect:/client/list";
+        }
         Person person = personService.readPerson(personId);
         person.setClientId(clientId);
         personService.updatePerson(person);
@@ -169,9 +181,14 @@ public class ClientController {
      * @return redirect to the listing page
      */
     @PostMapping(value = "delete")
-    public String delete(@RequestParam String command, @RequestParam Integer clientId) {
+    public String delete(@RequestParam String command, @RequestParam Integer clientId, RedirectAttributes redirectAttributes) {
         if (COMMAND_DELETE.equals(command)) {
-            clientService.deleteClient(clientId);
+            try {
+                clientService.deleteClient(clientId);
+            } catch (DataIntegrityViolationException e) {
+                redirectAttributes.addFlashAttribute("error", 
+                    "Cannot delete client. Please remove all associated contacts first.");
+            }
         }
         return "redirect:/client/list";
     }

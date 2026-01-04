@@ -12,12 +12,18 @@
       <div class="container-fluid">
         <a class="navbar-brand" href="/">Aquent CRUD App</a>
         <div class="navbar-nav">
-          <a class="nav-link" href="/person/list">People</a>
-          <a class="nav-link" href="/client/list">Clients</a>
+          <a class="nav-link" th:classappend="${#strings.contains(#httpServletRequest.requestURI, '/person')} ? 'active'" href="/person/list">People</a>
+          <a class="nav-link" th:classappend="${#strings.contains(#httpServletRequest.requestURI, '/client')} ? 'active'" href="/client/list">Clients</a>
         </div>
       </div>
     </nav>
     <div class="container mt-4">
+    <th:block th:if="${error != null}">
+      <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <span th:text="${error}">Error message</span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    </th:block>
     <h2 class="mb-4">Clients</h2>
     <p><a href="/client/create" class="btn btn-primary mb-3">Create New Client</a></p>    
     <th:block th:unless="${#lists.isEmpty(clients)}">
@@ -27,6 +33,7 @@
             <th>Company Name</th>
             <th>Website URI</th>
             <th>Phone Number</th>
+            <th>Contacts</th>
             <th>Actions</th>
           </tr>
         </thead>
@@ -36,6 +43,7 @@
               <td th:text="${client.companyName}">Company Name</td>
               <td th:text="${client.websiteUri}">https://www.example.com</td>
               <td th:text="${client.phoneNumber}">555-555-5555</td>
+              <td th:text="${contactCounts.get(client.clientId)}">0</td>
               <td>
                 <a th:href="'/client/edit/' + ${client.clientId}" class="btn btn-sm btn-outline-primary me-2">Edit</a>
                 <a th:href="'/client/delete/' + ${client.clientId}" class="btn btn-sm btn-outline-danger">Delete</a>
