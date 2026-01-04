@@ -16,6 +16,7 @@ import org.junit.runner.RunWith;
 import org.mockito.Mock;
 import org.mockito.junit.MockitoJUnitRunner;
 import org.springframework.web.servlet.ModelAndView;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.aquent.crudapp.person.Person;
 import com.aquent.crudapp.person.PersonService;
@@ -28,6 +29,9 @@ public class ClientControllerTest {
 
     @Mock
     private ClientService clientService;
+
+    @Mock
+    private RedirectAttributes redirectAttributes;
 
     @Mock
     private PersonService personService;
@@ -148,7 +152,7 @@ public class ClientControllerTest {
         String command = ClientController.COMMAND_DELETE;
 
         // When
-        String result = clientController.delete(command, clientId);
+        String result = clientController.delete(command, clientId, redirectAttributes);
 
         // Then
         assertEquals("redirect:/client/list", result);
@@ -162,7 +166,7 @@ public class ClientControllerTest {
         String command = "Cancel";
 
         // When
-        String result = clientController.delete(command, clientId);
+        String result = clientController.delete(command, clientId, redirectAttributes);
 
         // Then
         assertEquals("redirect:/client/list", result);
@@ -176,11 +180,10 @@ public class ClientControllerTest {
         String command = "Other";
 
         // When
-        String result = clientController.delete(command, clientId);
+        String result = clientController.delete(command, clientId, redirectAttributes);
 
         // Then
         assertEquals("redirect:/client/list", result);
         verify(clientService, never()).deleteClient(clientId);
     }
 }
-
