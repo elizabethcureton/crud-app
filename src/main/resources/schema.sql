@@ -19,4 +19,7 @@ CREATE TABLE client (
     city varchar(50) NOT NULL,
     state varchar(2) NOT NULL,
     zip_code varchar(5) NOT NULL
-)
+);
+
+ALTER TABLE person ADD CONSTRAINT fk_person_client 
+    FOREIGN KEY (client_id) REFERENCES client(client_id);
