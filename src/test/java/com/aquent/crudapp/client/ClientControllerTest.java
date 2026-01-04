@@ -18,6 +18,7 @@ import org.mockito.junit.MockitoJUnitRunner;
 import org.springframework.web.servlet.ModelAndView;
 
 import com.aquent.crudapp.person.Person;
+import com.aquent.crudapp.person.PersonService;
 
 /**
  * Unit tests for {@link ClientController}.
@@ -28,11 +29,14 @@ public class ClientControllerTest {
     @Mock
     private ClientService clientService;
 
+    @Mock
+    private PersonService personService;
+
     private ClientController clientController;
 
     @Before
     public void setUp() {
-        clientController = new ClientController(clientService);
+        clientController = new ClientController(clientService, personService);
     }
 
     @Test
