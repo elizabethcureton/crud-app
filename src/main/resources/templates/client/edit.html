@@ -62,54 +62,60 @@
       </div>
       <button type="submit" class="btn btn-primary">Submit</button>
     </form>
-    <h2 class="mt-5">Associated Contacts</h2>
-    <th:block th:unless="${#lists.isEmpty(associatedPersons)}">
-      <table class="table table-striped table-hover mb-5">        
-        <thead>
-          <tr>
-            <th>First Name</th>
-            <th>Last Name</th>
-            <th>Email Address</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
-        <tbody>
-          <th:block th:each="person : ${associatedPersons}">
-            <tr>
-              <td th:text="${person.firstName}">First</td>
-              <td th:text="${person.lastName}">Last</td>
-              <td th:text="${person.emailAddress}">email@example.com</td>
-              <td>
-                <a th:href="'/person/edit/' + ${person.personId}" class="btn btn-sm btn-outline-primary me-2">Edit Person</a>
-                <a th:href="'/client/edit/' + ${client.clientId} + '/remove-contact/' + ${person.personId}" class="btn btn-sm btn-outline-danger">Remove from Client</a>
-              </td>
-            </tr>
-          </th:block>
-        </tbody>
-      </table>
-    </th:block>
-    <th:block th:if="${#lists.isEmpty(associatedPersons)}">
-      <p>No contacts associated with this client.</p>
-    </th:block>
-    <h3 class="mt-5 mb-3">Add Contact</h3>
-    <form th:action="'/client/edit/' + ${client.clientId} + '/add-contact'" method="GET" class="mb-4">      
-      <div class="mb-3">
-        <label for="personId" class="form-label">Select a contact to add:</label>
-        <select name="personId" class="form-select">
-          <option value="">-- Select a person --</option>
-          <th:block th:each="person : ${allPersons}">
-            <!-- Only show persons not already associated with this client -->
-            <th:block th:if="${person.clientId == null || person.clientId != client.clientId}">
-              <option th:value="${person.personId}" 
-                      th:text="${person.firstName + ' ' + person.lastName + ' (' + person.emailAddress + ')'}">
-                Person Name
-              </option>
-            </th:block>
-          </th:block>
-        </select>
+    <div class="row mt-5">
+      <div class="col-md-7">
+        <h2 class="mb-3">Associated Contacts</h2>
+        <th:block th:unless="${#lists.isEmpty(associatedPersons)}">
+          <table class="table table-striped table-hover mb-5">        
+            <thead>
+              <tr>
+                <th>First Name</th>
+                <th>Last Name</th>
+                <th>Email Address</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <th:block th:each="person : ${associatedPersons}">
+                <tr>
+                  <td th:text="${person.firstName}">First</td>
+                  <td th:text="${person.lastName}">Last</td>
+                  <td th:text="${person.emailAddress}">email@example.com</td>
+                  <td>
+                    <a th:href="'/person/edit/' + ${person.personId}" class="btn btn-sm btn-outline-primary me-2">Edit Person</a>
+                    <a th:href="'/client/edit/' + ${client.clientId} + '/remove-contact/' + ${person.personId}" class="btn btn-sm btn-outline-danger">Remove from Client</a>
+                  </td>
+                </tr>
+              </th:block>
+            </tbody>
+          </table>
+        </th:block>
+        <th:block th:if="${#lists.isEmpty(associatedPersons)}">
+          <p>No contacts associated with this client.</p>
+        </th:block>
       </div>
-      <button type="submit" class="btn btn-primary">Add Contact</button>
-    </form>
+      <div class="col-md-5">
+        <h2 class="mb-3">Add Contact</h2>
+        <form th:action="'/client/edit/' + ${client.clientId} + '/add-contact'" method="GET" class="mb-4">      
+          <div class="mb-3">
+            <label for="personId" class="form-label">Select a contact to add:</label>
+            <select name="personId" class="form-select">
+              <option value="">-- Select a person --</option>
+              <th:block th:each="person : ${allPersons}">
+                <!-- Only show persons not already associated with this client -->
+                <th:block th:if="${person.clientId == null || person.clientId != client.clientId}">
+                  <option th:value="${person.personId}" 
+                          th:text="${person.firstName + ' ' + person.lastName + ' (' + person.emailAddress + ')'}">
+                    Person Name
+                  </option>
+                </th:block>
+              </th:block>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary">Add Contact</button>
+        </form>
+      </div>
+    </div>
     </div>
   </body>
 </html>
