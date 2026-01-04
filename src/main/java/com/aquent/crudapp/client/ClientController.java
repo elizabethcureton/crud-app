@@ -2,6 +2,7 @@ package com.aquent.crudapp.client;
 
 import java.util.ArrayList;
 import java.util.List;
+import com.aquent.crudapp.person.PersonService;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -23,9 +24,11 @@ public class ClientController {
     public static final String COMMAND_DELETE = "Delete";
 
     private final ClientService clientService;
+    private final PersonService personService;
 
-    public ClientController(ClientService clientService) {
+    public ClientController(ClientService clientService, PersonService personService) {
         this.clientService = clientService;
+        this.personService = personService;
     }
 
     /**
@@ -86,6 +89,7 @@ public class ClientController {
         ModelAndView mav = new ModelAndView("client/edit");
         mav.addObject("client", clientService.readClient(clientId));
         mav.addObject("associatedPersons", clientService.getAssociatedPersons(clientId));
+        mav.addObject("allPersons", personService.listPeople());
         mav.addObject("errors", new ArrayList<String>());
         return mav;
     }
@@ -108,9 +112,40 @@ public class ClientController {
             ModelAndView mav = new ModelAndView("client/edit");
             mav.addObject("client", client);
             mav.addObject("associatedPersons", clientService.getAssociatedPersons(client.getClientId()));
+            mav.addObject("allPersons", personService.listPeople());
             mav.addObject("errors", errors);
             return mav;
         }
+    }
+
+    /**
+     * Adds a contact to a client by setting the person's client_id.
+     *
+     * @param clientId the ID of the client
+     * @param personId the ID of the person to add
+     * @return redirect to the client edit page
+     */
+    @GetMapping(value = "edit/{clientId}/add-contact")
+    public String addContact(@PathVariable Integer clientId, @RequestParam Integer personId) {
+        Person person = personService.readPerson(personId);
+        person.setClientId(clientId);
+        personService.updatePerson(person);
+        return "redirect:/client/edit/" + clientId;
+    }
+
+    /**
+     * Removes a contact from a client by setting the person's client_id to null.
+     *
+     * @param clientId the ID of the client
+     * @param personId the ID of the person to remove
+     * @return redirect to the client edit page
+     */
+    @GetMapping(value = "edit/{clientId}/remove-contact/{personId}")
+    public String removeContact(@PathVariable Integer clientId, @PathVariable Integer personId) {
+        Person person = personService.readPerson(personId);
+        person.setClientId(null);
+        personService.updatePerson(person);
+        return "redirect:/client/edit/" + clientId;
     }
 
     /**

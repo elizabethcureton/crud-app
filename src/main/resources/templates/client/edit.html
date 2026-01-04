@@ -61,7 +61,8 @@
               <td th:text="${person.lastName}">Last</td>
               <td th:text="${person.emailAddress}">email@example.com</td>
               <td>
-                <a th:href="'/person/edit/' + ${person.personId}">Edit Person</a>
+                <a th:href="'/person/edit/' + ${person.personId}">Edit Person</a> |
+                <a th:href="'/client/edit/' + ${client.clientId} + '/remove-contact/' + ${person.personId}">Remove from Client</a>
               </td>
             </tr>
           </th:block>
@@ -71,5 +72,23 @@
     <th:block th:if="${#lists.isEmpty(associatedPersons)}">
       <p>No contacts associated with this client.</p>
     </th:block>
+    <h3>Add Contact</h3>
+    <form th:action="'/client/edit/' + ${client.clientId} + '/add-contact'" method="GET">      
+      <input type="hidden" name="clientId" th:value="${client.clientId}"/>
+      <label for="personId">Select a contact to add:</label>
+      <select name="personId">
+        <option value="">-- Select a person --</option>
+        <th:block th:each="person : ${allPersons}">
+          <!-- Only show persons not already associated with this client -->
+          <th:block th:if="${person.clientId == null || person.clientId != client.clientId}">
+            <option th:value="${person.personId}" 
+                    th:text="${person.firstName + ' ' + person.lastName + ' (' + person.emailAddress + ')'}">
+              Person Name
+            </option>
+          </th:block>
+        </th:block>
+      </select>
+      <input type="submit" value="Add Contact"/>
+    </form>
   </body>
 </html>
